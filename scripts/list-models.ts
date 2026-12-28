@@ -1,0 +1,11 @@
+import { GoogleGenAI } from "@google/genai";
+
+async function main() {
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const pager = await ai.models.list();
+  for await (const model of pager) {
+    if (model.name?.includes("gemini")) console.log(model.name);
+  }
+}
+
+main();
